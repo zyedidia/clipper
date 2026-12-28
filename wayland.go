@@ -35,9 +35,9 @@ func (wl *Wayland) WriteAll(reg string, p []byte) error {
 	var cmd *exec.Cmd
 	switch reg {
 	case RegClipboard:
-		cmd = exec.Command("wl-copy")
+		cmd = exec.Command("wl-copy", "--type", "text/plain")
 	case RegPrimary:
-		cmd = exec.Command("wl-copy", "--primary")
+		cmd = exec.Command("wl-copy", "--type", "text/plain", "--primary")
 	default:
 		return &ErrInvalidReg{
 			Reg: reg,
